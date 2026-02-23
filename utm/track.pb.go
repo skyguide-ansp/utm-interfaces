@@ -202,7 +202,7 @@ type Track struct {
 	// measures
 	Position      *Coordinate      `protobuf:"bytes,41,opt,name=position,proto3" json:"position,omitempty"`                                // latitude, longitude, altitude
 	VerticalSpeed *MetersPerSecond `protobuf:"bytes,42,opt,name=vertical_speed,json=verticalSpeed,proto3" json:"vertical_speed,omitempty"` // Vertical speed of the vehicle, in meters per second.
-	GroudSpeed    *MetersPerSecond `protobuf:"bytes,43,opt,name=groud_speed,json=groudSpeed,proto3" json:"groud_speed,omitempty"`          // Speed of the vehicle relative to the ground in meters per second
+	GroundSpeed   *MetersPerSecond `protobuf:"bytes,43,opt,name=ground_speed,json=groundSpeed,proto3" json:"ground_speed,omitempty"`       // Speed of the vehicle relative to the ground in meters per second
 	Heading       *HeadingDegrees  `protobuf:"bytes,44,opt,name=heading,proto3" json:"heading,omitempty"`                                  // heading of the plane (=course), angle from True North, 0-360, counterclockwise
 	// accuracy
 	Accuracy      *Track_Accuracy `protobuf:"bytes,50,opt,name=accuracy,proto3,oneof" json:"accuracy,omitempty"` // measurement accuracies
@@ -324,9 +324,9 @@ func (x *Track) GetVerticalSpeed() *MetersPerSecond {
 	return nil
 }
 
-func (x *Track) GetGroudSpeed() *MetersPerSecond {
+func (x *Track) GetGroundSpeed() *MetersPerSecond {
 	if x != nil {
-		return x.GroudSpeed
+		return x.GroundSpeed
 	}
 	return nil
 }
@@ -674,7 +674,7 @@ var File_track_proto protoreflect.FileDescriptor
 
 const file_track_proto_rawDesc = "" +
 	"\n" +
-	"\vtrack.proto\x12\x03utm\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\"\xb3\b\n" +
+	"\vtrack.proto\x12\x03utm\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\"\xb5\b\n" +
 	"\x05Track\x12\x10\n" +
 	"\x03raw\x18\x01 \x01(\fR\x03raw\x12\x1f\n" +
 	"\vprovider_id\x18\v \x01(\tR\n" +
@@ -688,9 +688,8 @@ const file_track_proto_rawDesc = "" +
 	"\x10emitter_category\x18\x19 \x01(\x0e2\f.utm.EmitterR\x0femitterCategory\x128\n" +
 	"\ttimestamp\x18\x1f \x01(\v2\x1a.google.protobuf.TimestampR\ttimestamp\x12+\n" +
 	"\bposition\x18) \x01(\v2\x0f.utm.CoordinateR\bposition\x12;\n" +
-	"\x0evertical_speed\x18* \x01(\v2\x14.utm.MetersPerSecondR\rverticalSpeed\x125\n" +
-	"\vgroud_speed\x18+ \x01(\v2\x14.utm.MetersPerSecondR\n" +
-	"groudSpeed\x12-\n" +
+	"\x0evertical_speed\x18* \x01(\v2\x14.utm.MetersPerSecondR\rverticalSpeed\x127\n" +
+	"\fground_speed\x18+ \x01(\v2\x14.utm.MetersPerSecondR\vgroundSpeed\x12-\n" +
 	"\aheading\x18, \x01(\v2\x13.utm.HeadingDegreesR\aheading\x124\n" +
 	"\baccuracy\x182 \x01(\v2\x13.utm.Track.AccuracyH\x00R\baccuracy\x88\x01\x01\x1a\x92\x03\n" +
 	"\bAccuracy\x12\x1d\n" +
@@ -787,7 +786,7 @@ var file_track_proto_depIdxs = []int32{
 	8,  // 1: utm.Track.timestamp:type_name -> google.protobuf.Timestamp
 	5,  // 2: utm.Track.position:type_name -> utm.Coordinate
 	3,  // 3: utm.Track.vertical_speed:type_name -> utm.MetersPerSecond
-	3,  // 4: utm.Track.groud_speed:type_name -> utm.MetersPerSecond
+	3,  // 4: utm.Track.ground_speed:type_name -> utm.MetersPerSecond
 	4,  // 5: utm.Track.heading:type_name -> utm.HeadingDegrees
 	7,  // 6: utm.Track.accuracy:type_name -> utm.Track.Accuracy
 	6,  // 7: utm.Coordinate.altitude:type_name -> utm.Altitude
